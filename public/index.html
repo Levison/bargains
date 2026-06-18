@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bargains</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>Bargains</h1>
+        <p class="subtitle">Auction bidding · modern Ra rules</p>
+      </div>
+      <button id="rulesBtn" type="button" class="rules-btn" data-tip="View the full rules">Rules</button>
+    </div>
+  </header>
+
+  <div id="rulesModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="rulesBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-labelledby="rulesTitle">
+      <div class="modal-header">
+        <h2 id="rulesTitle">Rules</h2>
+        <button id="rulesClose" type="button" class="modal-close" aria-label="Close rules">×</button>
+      </div>
+      <article id="rulesBody" class="rules-md"></article>
+    </div>
+  </div>
+
+  <section id="lobby" class="panel">
+    <h2>Lobby</h2>
+    <div id="lobbySetup">
+      <div class="row">
+        <label>Your name <input id="playerName" value="Player" /></label>
+        <label id="playerCountLabel">Players <select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <div class="row">
+        <button id="createBtn" data-tip="Create a new room and get a 4-letter code">Create Room</button>
+        <input id="roomCode" placeholder="Room code" maxlength="4" data-tip="4-letter room code from the host" />
+        <button id="joinBtn" data-tip="Join an existing room with a code">Join</button>
+      </div>
+    </div>
+    <div id="lobbyWaiting" class="hidden">
+      <p class="lobby-meta">Room <strong id="lobbyRoomCode"></strong> · <span id="lobbyCapacity"></span></p>
+      <ul id="lobbyPlayers" class="lobby-players"></ul>
+    </div>
+    <p id="lobbyStatus"></p>
+    <p id="lobbyHint" class="hint">Start alone — empty seats are filled with bots. Or open a second tab to join.</p>
+    <button id="startBtn" class="hidden" data-tip="Host only — starts the game and fills empty seats with bots">Start Game</button>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div class="status-bar">
+      <span id="roomInfo"></span>
+      <span id="epochInfo"></span>
+      <span id="turnInfo"></span>
+      <button id="exportBtn" data-tip="Download auction event log as JSONL for analysis">Export JSONL</button>
+    </div>
+
+    <div class="board">
+      <div class="track-section">
+        <h3 data-tip="Advances when a Ra tile is drawn; epoch ends when the boat reaches the track end">Sun Boat <span id="sunBoat"></span></h3>
+        <div id="sunBoatTrack" class="track" data-tip="Sun Boat track — length depends on player count"></div>
+      </div>
+      <div class="track-section">
+        <h3 data-tip="Tiles up for auction; max 8 spaces">Auction Track · <span data-tip="Current center-board sun value — winner exchanges their bid sun for this">Center Sun: <span id="centerSun"></span></span></h3>
+        <div id="auctionTrack" class="track auction" data-tip="Up to 8 tiles; full track forces an auction on invoke"></div>
+      </div>
+    </div>
+
+    <div id="players" class="players"></div>
+
+    <div class="actions">
+      <h3>Actions</h3>
+      <div id="actionButtons"></div>
+      <p id="actionHint"></p>
+    </div>
+
+    <div class="replay panel-inner">
+      <h3>Auction Replay</h3>
+      <pre id="replayLog"></pre>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
